@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="llm-based-doc-summarizer-20241130-1300 logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#052016"/><stop offset="1" stop-color="#06503C"/></linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10B981"/><stop offset="1" stop-color="#34D399"/></linearGradient>
+    <radialGradient id="g1" cx="0.86" cy="0.05" r="0.75"><stop offset="0" stop-color="#10B981" stop-opacity="0.42"/><stop offset="1" stop-color="#10B981" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="0.04" cy="1.05" r="0.65"><stop offset="0" stop-color="#34D399" stop-opacity="0.30"/><stop offset="1" stop-color="#34D399" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#FFFFFF" fill-opacity="0.07"/></pattern>
+    <clipPath id="round"><rect width="1280" height="320" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#round)">
+    <rect width="1280" height="320" fill="url(#bg)"/>
+    <rect width="1280" height="320" fill="url(#dots)"/>
+    <rect width="1280" height="320" fill="url(#g1)"/>
+    <rect width="1280" height="320" fill="url(#g2)"/>
+    <circle cx="1140" cy="30" r="150" fill="none" stroke="#34D399" stroke-opacity="0.22" stroke-width="2"/>
+    <circle cx="1140" cy="30" r="220" fill="none" stroke="#10B981" stroke-opacity="0.12" stroke-width="2"/>
+    <circle cx="40" cy="320" r="120" fill="none" stroke="#34D399" stroke-opacity="0.12" stroke-width="2"/>
+    <rect x="0" y="315" width="1280" height="5" fill="url(#acc)" opacity="0.9"/>
+  </g>
+  <circle cx="150" cy="160" r="104" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="2"/>
+  <circle cx="150" cy="160" r="86" fill="url(#acc)"/>
+  <circle cx="150" cy="160" r="86" fill="none" stroke="#FFFFFF" stroke-opacity="0.30" stroke-width="2"/>
+  <circle cx="150" cy="160" r="78" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+  <g transform="translate(98,108) scale(1.04)" fill="none" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 12H62L78 28V88H24Z"/><path d="M62 12V28H78"/><path d="M36 46H66M36 60H66M36 74H56"/></g>
+  <text x="1244" y="52" text-anchor="end" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="13" fill="#FFFFFF" fill-opacity="0.42">github.com/leemgs/llm-based-doc-summarizer-20241130-1300</text>
+  <text x="272" y="122" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="42" font-weight="800" fill="#FFFFFF" letter-spacing="-0.5">llm-based-doc-summarizer-20241130-1300</text>
+  <text x="272" y="188" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="22" font-weight="500" fill="#E5E7EB" fill-opacity="0.92">Hugging Face API 기반 LLM 문서 요약기 — 긴 문서 청크 요약 (MATLAB File Exchange)</text>
+  <rect x="272.0" y="252" width="111.5" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.16"/><text x="285.0" y="273" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#CBD5E1">huggingface</text><rect x="391.5" y="252" width="45.2" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.16"/><text x="404.5" y="273" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#CBD5E1">llm</text><rect x="444.7" y="252" width="73.1" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.16"/><text x="457.7" y="273" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#CBD5E1">matlab</text>
+</svg>
