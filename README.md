@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/repo-logo.svg" alt="llm-based-doc-summarizer-20241130-1300 logo" width="100%">
+</p>
+
 
 ---
 
