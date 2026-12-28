@@ -2,154 +2,123 @@
   <img src="assets/repo-logo.svg" alt="llm-based-doc-summarizer-20241130-1300 logo" width="100%">
 </p>
 
+# LLM-based Document Summarizer
 
----
-
-# LLM-based Document Summarizer: Leveraging Hugging Face API for Efficient Text Processing
-
-This LLM-based Document Summarizer application demonstrates how to download, process, and summarize long documents using the Hugging Face API. It is designed to handle large documents by splitting them into manageable chunks and summarizing each chunk individually. The final result is a cohesive summary of the entire document.
+A MATLAB Live Script that downloads an HTML document, extracts plain text, splits
+the text into sentence-based chunks, calls a Hugging Face summarization model for
+each chunk, and joins the resulting summaries.
 
 ![Overall flow of Document Summarizer](entire-flow.jpg)
 
+## Requirements
 
-## Features
-- Downloads and processes HTML content from a given URL (e.g., Project Gutenberg or arXiv).
-- Extracts plain text from HTML format for text summarization.
-- Splits long documents into smaller chunks for efficient processing by the Hugging Face API.
-- Summarizes each chunk using the Hugging Face API (e.g., using the `google/pegasus-xsum` model).
-- Combines all the summarized chunks into a final, cohesive summary.
+- MATLAB R2024b (the version used to save the Live Script); earlier releases
+  have not been tested here.
+- Text Analytics Toolbox: `extractHTMLText`, `tokenizedDocument`,
+  `splitSentences`, `joinWords` and `doclength`.
+- An internet connection, and a Hugging Face access token authorized for
+  Inference Providers. Requests may be subject to billing and rate limits.
 
-## Repository Structure
-```
-malab-doc-summarizer-hf-api.mlx   # MATLAB Live Script (saved with R2024b): download → extract → chunk → summarize → print
-API_KEY.txt                       # Not committed (git-ignored): create it locally; first line = Hugging Face token
-models/README.md                  # Alternative Hugging Face summarization models
-models/pegasus-xsum-model.md      # Notes on the default google/pegasus-xsum model
-entire-flow.jpg, models/doc-llm-operation-flow.jpg, matlab-doc-summarizer-demo.gif
-```
+## Getting started
 
-## Prerequisites
-- MATLAB (the Live Script was saved with R2024b; version 2021 or later is recommended).
-- Text Analytics Toolbox (`extractHTMLText`, `tokenizedDocument`, `splitSentences`, `joinWords`, `doclength`).
-- Internet access for `webread`/`webwrite` (document download and Hugging Face Inference API).
-- Hugging Face API key (for using Hugging Face models).
-- A text file containing your Hugging Face API key (`API_KEY.txt`).
+1. Clone or download this repository and make it the MATLAB current folder.
+2. Create a token at [Hugging Face settings](https://huggingface.co/settings/tokens)
+   with the permissions required by the inference service. Save it as the first
+   line of `API_KEY.txt` in the MATLAB current folder. The file is git-ignored.
+   Do not commit it or print the token in Live Editor output.
+3. Open `malab-doc-summarizer-hf-api.mlx` (the original filename).
+4. Set the document URL in section 1, for example:
 
-## Setup Instructions
+   ```matlab
+   url = "https://www.gutenberg.org/files/11/11-h/11-h.htm";
+   ```
 
-### 1. Obtain a Hugging Face API Key
-- Visit [Hugging Face API Token page](https://huggingface.co/settings/tokens) and generate your API key.
-- Save your API key in a text file named `API_KEY.txt` in the same directory as the MATLAB script. The file is git-ignored; never commit it.
-- Keep this file private: do not commit a real token to the repository, and remove or comment out
-  the `disp(['API Key successfully loaded: ', apiKey])` debug line if your output is shared.
+   A sample arXiv HTML document is also provided in a comment. Use a URL for an
+   HTML page, not a PDF file. Only submit document text you are authorized to
+   share with the inference provider.
+5. Set `chunkSize` in section 2 (default: 300). It is an approximate number of
+   MATLAB word tokens, not a model-specific tokenizer limit.
+6. Run the Live Script. It displays the extracted text, its length, chunk
+   count, progress and the combined summary in lines up to 80 characters.
 
-### 2. Set Up Your MATLAB Script
-1. Clone or download the repository.
-2. Open MATLAB, navigate to the repository folder and open `malab-doc-summarizer-hf-api.mlx`.
-3. Ensure that the `API_KEY.txt` file is in the same directory as the script.
-4. Set the URL of the document you want to summarize.
+### Token security
 
-### 3. Modify User Settings
-In the script, define your Hugging Face API key and set the maximum chunk size for text processing.
+If a token was ever committed or shown in Live Editor output, revoke it and
+generate a new token. Removing a token from the current branch does not remove
+it from repository history or previously downloaded copies. Clear saved
+Live Editor output before distributing a notebook. The historical demo GIF was removed from the current branch because its recorded screen displayed a token. The script validates that
+the first line of `API_KEY.txt` is non-empty and no longer prints the token.
 
-```matlab
-% Set the document URL (replace with your desired document)
-url = "https://www.gutenberg.org/files/11/11-h/11-h.htm";
+## Model and endpoints
 
-% Set the maximum chunk size (number of characters per chunk)
-chunkSize = 3000;  % Adjust as needed
-
-% Load your Hugging Face API key
-fileID = fopen('API_KEY.txt', 'r');
-apiKey = strtrim(fgets(fileID));
-fclose(fileID);
-
-disp(['API Key successfully loaded: ', apiKey]);  % For debugging purposes
-```
-
-### 4. Running the Application
-Once you have set up the script and defined the document URL and chunk size, run the MATLAB script. The application will:
-- Download the document from the URL.
-- Extract plain text from the HTML content.
-- Split the document into manageable chunks.
-- Summarize each chunk using the Hugging Face API.
-- Combine the individual summaries into a final cohesive summary.
-
-### 5. Customizing the Model
-The default model used for summarization is [google/pegasus-xsum](https://huggingface.co/google/pegasus-xsum), but you can modify the `summarizeTextHuggingFace` function to use a different Hugging Face model if needed. Please, refer to the [models](models) folder for more details.
-The sample in the script uses Project Gutenberg's *Alice in Wonderland*; an arXiv HTML paper URL is included as a commented-out alternative.
+The request in `summarizeTextHuggingFace` uses the Hugging Face HF Inference router
+and JSON payloads with an `inputs` field:
 
 ```matlab
-url = "https://api-inference.huggingface.co/models/google/pegasus-xsum";  % Default model URL
+url = "https://router.huggingface.co/hf-inference/models/facebook/bart-large-cnn";
 ```
 
-You can replace `google/pegasus-xsum` with another available model of your choice.
+The example model is the one illustrated in the
+[Hugging Face summarization API guide](https://huggingface.co/docs/inference-providers/en/tasks/summarization).
+To change models, select a model actually served by HF Inference for
+summarization, and adapt the URL in the helper. A model card alone does not
+guarantee that the hosted model is available. See [models/README.md](models/README.md)
+for historical model examples. The previous `google/pegasus-xsum` model is
+described in [models/pegasus-xsum-model.md](models/pegasus-xsum-model.md).
+The endpoint and model availability were not tested against the live service
+as part of offline validation.
 
-### 6. Handling Rate Limits
-To avoid triggering rate limits (e.g., 503 errors) when making requests to the Hugging Face API, the script pauses for 5 seconds between each request. You can adjust this pause time by modifying the `pauseBetweenRequests` variable.
+## Processing and error behavior
 
-```matlab
-pauseBetweenRequests = 5;  % Adjust the wait time between requests as needed
+- `createChunks(text, chunkSize)` groups tokenized sentences up to the specified
+  approximate token budget. It excludes empty chunks and stops if a single
+  sentence exceeds the budget; split that sentence or adjust the limit within
+  the model's actual input budget.
+- If no text is extracted, the script stops rather than sending an empty input.
+- `summarizeTextHuggingFace(apiKey, text)` accepts a JSON response with a non-empty
+  `summary_text`. It tries a failed request at most three times (five-second
+  pause between retries) and reports a failure rather than including an error
+  string in the final summary.
+- The main loop also waits five seconds before each request
+  (`pauseBetweenRequests`). A delay mitigates but cannot guarantee avoidance of
+  rate limits.
+- Chunk summaries are concatenated; there is no second-pass global summary or
+  guarantee of factual correctness.
+
+## Repository contents
+
+| Path | Purpose |
+| --- | --- |
+| `malab-doc-summarizer-hf-api.mlx` | MATLAB Live Script |
+| `API_KEY.txt` | Local token file; intentionally not tracked |
+| `models/` | Model notes and workflow diagram |
+| `entire-flow.jpg` | Overall flow |
+| `tests/test_live_script.py` | Offline regression checks for the Live Script package |
+
+## Offline validation
+
+```sh
+python3 -m unittest discover -s tests -v
 ```
 
-## Functions
-
-### `summarizeTextHuggingFace(apiKey, text)`
-This function uses the Hugging Face API to summarize the input text. It sends the text to the specified Hugging Face model and returns the summary.
-
-### `createChunks(text, chunkSize)`
-This function splits the long text into smaller chunks, each with a specified maximum character count. It tokenizes the input text into sentences and groups them into manageable chunks.
-Note that the size of each sentence is measured with `doclength`, i.e. in tokens, so `chunkSize`
-effectively limits the number of tokens per chunk.
-
-## Example Use Case
-1. Download and extract the text of a long document (e.g., a research paper or book) from a URL.
-2. Split the document into chunks of manageable size.
-3. Summarize each chunk using the Hugging Face API.
-4. Combine the summaries to generate a final, concise summary of the entire document.
-
-## Example Output
-After running the script, the final summary will be displayed in the MATLAB command window,
-wrapped into 80-character lines.
-
-```matlab
-    {'Alice was beginning to get very tired of sitting by her sister’s bank, and had n'}
-    {'o pictures or conversations in it, or of Alice’s Adventures in Wonderland. Alice'}
-    {' cried so hard that her eyes began to water . Alice looked at the Dodo with a pu'}
-    {'zzled look on her face . Alice spread out her hand and made a snatch in the air '}
-    {'. The Caterpillar put the hookah into its mouth and began smoking . The Duchess '}
-    {'of Cambridge was nursing her baby boy in the kitchen , when the cook came into t'}
-    {'he room , and asked the Duchess if she knew the time it took for the earth to tu'}
-    {'rn round . Alice looked at the Hatter with a smile on her face. It was a fine da'}
-    {'y , and Alice was walking by the rose-tree , when she saw Three and Two , and Tw'}
-    {'o , and Two , and Two , and Two , and Two , and Two , and Two , and Two , and Tw'}
-    {'o , Alice looked up at the Duchess of Cambridge , and asked what she would say t'}
-    {'o her if she had the choice . The whiting , the whiting, the whiting, the whitin'}
-    {'g, the whiting, the whiting, the whiting, the whiting, the whiting, the whiting,'}
-    {' the whiting, the whiting, the whiting, the whiting, the whiting, the “ I’m a ha'}
-    {'tter , your Majesty , ” said the Hatter . There was a big smile on the King’s fa'}
-    {'ce as he saw the tarts on the table .'}
-```
-
-## Demo
-You can view a demonstration of how the MATLAB Document Summarizer works by playing the following GIF:
-
-![Demo of MATLAB Document Summarizer](matlab-doc-summarizer-demo.gif)
-
-This GIF shows the process of downloading, chunking, summarizing, and combining the final summary of a document using the Hugging Face API.
-
+These standard-library tests inspect the actual zipped MATLAB Live Script:
+package integrity, XML parsing, the request format, non-empty chunk guards,
+and the absence of token-shaped strings and token logging in XML. They do not
+run MATLAB's tokenizer or make inference requests. Open the script in MATLAB
+R2024b with Text Analytics Toolbox for full end-to-end validation.
 
 ## Troubleshooting
-- **"API_KEY.txt file not found" error**: Ensure that the `API_KEY.txt` file is in the same directory as the MATLAB script, and that it contains a valid [Hugging Face API key](https://huggingface.co/settings/tokens).
-- **503 error or rate limit exceeded**: Increase the pause time between requests or check Hugging Face's rate limits.
-- **Empty summary**: If a chunk cannot be summarized, the function will attempt to retry up to three times before returning an error message.
+
+- Missing/empty `API_KEY.txt`: verify the current folder and first line.
+- Authorization failures: verify token permissions. Never paste the token
+  into an issue or screenshot.
+- Model not served: choose a currently available summarization model from the
+  [Hugging Face guide](https://huggingface.co/docs/inference-providers/en/tasks/summarization).
+- Oversized input: decrease the MATLAB-token budget or split oversized source
+  sentences. MATLAB tokens and model subword tokens differ.
+- Exhausted retries: check your network, provider availability, token and
+  configured model, and adjust the pause before retrying.
 
 ## License
-This project is licensed under the Apache-2.0 License - see the [LICENSE.md](LICENSE.md) file for details.
 
-## Acknowledgments
-- Hugging Face for providing powerful pre-trained models for text summarization.
-- MATLAB for offering a versatile environment for text processing and API integration.
-
----
-
+[Apache-2.0](LICENSE.md).

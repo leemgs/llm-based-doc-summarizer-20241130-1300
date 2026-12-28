@@ -1,4 +1,4 @@
-These models can be easily switched in your summarization tasks by replacing the model name in your code with any of these Hugging Face model URLs.
+These are historical summarization model examples. The presence of a model card does not guarantee availability through HF Inference. Check the current [summarization API guide](https://huggingface.co/docs/inference-providers/en/tasks/summarization) before changing the helper endpoint. The maintained Live Script uses facebook/bart-large-cnn as its example model.
 ![doc-llm-operation-flow.jpg](doc-llm-operation-flow.jpg)
 
 Here are 5 popular models for text summarization, including **google/pegasus-xsum**, along with their features and Hugging Face URLs:
