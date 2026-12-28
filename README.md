@@ -19,8 +19,19 @@ This LLM-based Document Summarizer application demonstrates how to download, pro
 - Summarizes each chunk using the Hugging Face API (e.g., using the `google/pegasus-xsum` model).
 - Combines all the summarized chunks into a final, cohesive summary.
 
+## Repository Structure
+```
+malab-doc-summarizer-hf-api.mlx   # MATLAB Live Script (saved with R2024b): download → extract → chunk → summarize → print
+API_KEY.txt                       # Read by the script at start-up (first line = Hugging Face token)
+models/README.md                  # Alternative Hugging Face summarization models
+models/pegasus-xsum-model.md      # Notes on the default google/pegasus-xsum model
+entire-flow.jpg, models/doc-llm-operation-flow.jpg, matlab-doc-summarizer-demo.gif
+```
+
 ## Prerequisites
-- MATLAB (version 2021 or later is recommended).
+- MATLAB (the Live Script was saved with R2024b; version 2021 or later is recommended).
+- Text Analytics Toolbox (`extractHTMLText`, `tokenizedDocument`, `splitSentences`, `joinWords`, `doclength`).
+- Internet access for `webread`/`webwrite` (document download and Hugging Face Inference API).
 - Hugging Face API key (for using Hugging Face models).
 - A text file containing your Hugging Face API key (`API_KEY.txt`).
 
@@ -29,10 +40,12 @@ This LLM-based Document Summarizer application demonstrates how to download, pro
 ### 1. Obtain a Hugging Face API Key
 - Visit [Hugging Face API Token page](https://huggingface.co/settings/tokens) and generate your API key.
 - Save your API key in a text file named `API_KEY.txt` in the same directory as the MATLAB script.
+- Keep this file private: do not commit a real token to the repository, and remove or comment out
+  the `disp(['API Key successfully loaded: ', apiKey])` debug line if your output is shared.
 
 ### 2. Set Up Your MATLAB Script
 1. Clone or download the repository.
-2. Open MATLAB and navigate to the folder containing the script.
+2. Open MATLAB, navigate to the repository folder and open `malab-doc-summarizer-hf-api.mlx`.
 3. Ensure that the `API_KEY.txt` file is in the same directory as the script.
 4. Set the URL of the document you want to summarize.
 
@@ -64,6 +77,7 @@ Once you have set up the script and defined the document URL and chunk size, run
 
 ### 5. Customizing the Model
 The default model used for summarization is [google/pegasus-xsum](https://huggingface.co/google/pegasus-xsum), but you can modify the `summarizeTextHuggingFace` function to use a different Hugging Face model if needed. Please, refer to the [models](models) folder for more details.
+The sample in the script uses Project Gutenberg's *Alice in Wonderland*; an arXiv HTML paper URL is included as a commented-out alternative.
 
 ```matlab
 url = "https://api-inference.huggingface.co/models/google/pegasus-xsum";  % Default model URL
@@ -85,6 +99,8 @@ This function uses the Hugging Face API to summarize the input text. It sends th
 
 ### `createChunks(text, chunkSize)`
 This function splits the long text into smaller chunks, each with a specified maximum character count. It tokenizes the input text into sentences and groups them into manageable chunks.
+Note that the size of each sentence is measured with `doclength`, i.e. in tokens, so `chunkSize`
+effectively limits the number of tokens per chunk.
 
 ## Example Use Case
 1. Download and extract the text of a long document (e.g., a research paper or book) from a URL.
@@ -93,7 +109,8 @@ This function splits the long text into smaller chunks, each with a specified ma
 4. Combine the summaries to generate a final, concise summary of the entire document.
 
 ## Example Output
-After running the script, the final summary will be displayed in the MATLAB command window.
+After running the script, the final summary will be displayed in the MATLAB command window,
+wrapped into 80-character lines.
 
 ```matlab
     {'Alice was beginning to get very tired of sitting by her sister’s bank, and had n'}
