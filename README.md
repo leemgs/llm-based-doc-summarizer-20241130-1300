@@ -22,7 +22,7 @@ This LLM-based Document Summarizer application demonstrates how to download, pro
 ## Repository Structure
 ```
 malab-doc-summarizer-hf-api.mlx   # MATLAB Live Script (saved with R2024b): download → extract → chunk → summarize → print
-API_KEY.txt                       # Read by the script at start-up (first line = Hugging Face token)
+API_KEY.txt                       # Not committed (git-ignored): create it locally; first line = Hugging Face token
 models/README.md                  # Alternative Hugging Face summarization models
 models/pegasus-xsum-model.md      # Notes on the default google/pegasus-xsum model
 entire-flow.jpg, models/doc-llm-operation-flow.jpg, matlab-doc-summarizer-demo.gif
@@ -39,7 +39,7 @@ entire-flow.jpg, models/doc-llm-operation-flow.jpg, matlab-doc-summarizer-demo.g
 
 ### 1. Obtain a Hugging Face API Key
 - Visit [Hugging Face API Token page](https://huggingface.co/settings/tokens) and generate your API key.
-- Save your API key in a text file named `API_KEY.txt` in the same directory as the MATLAB script.
+- Save your API key in a text file named `API_KEY.txt` in the same directory as the MATLAB script. The file is git-ignored; never commit it.
 - Keep this file private: do not commit a real token to the repository, and remove or comment out
   the `disp(['API Key successfully loaded: ', apiKey])` debug line if your output is shared.
 
