@@ -8,6 +8,8 @@ A MATLAB Live Script that downloads an HTML document, extracts plain text, split
 the text into sentence-based chunks, calls a Hugging Face summarization model for
 each chunk, and joins the resulting summaries.
 
+> 📊 **Docs & visual dashboard:** [docs/README.md](docs/README.md) — 설정·모델 대시보드, 파이프라인, 오류 처리 가드, 저장소 구성 SVG 4장과 문서 정리.
+
 ![Overall flow of Document Summarizer](entire-flow.jpg)
 
 ## Requirements
